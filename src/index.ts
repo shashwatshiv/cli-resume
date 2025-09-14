@@ -2,10 +2,10 @@
 
 import chalk from "chalk";
 import boxen from "boxen";
-const header =
-  chalk.bold.green("Shashwat Shivhare") +
+const name =
+  chalk.bold.magentaBright("Shashwat Shivhare") +
   "\n" +
-  chalk.white("Full Stack Developer");
+  chalk.cyan("Full Stack Developer");
 
 const contact = `
 ${chalk.blue("Location:")} Indore, India
@@ -15,6 +15,7 @@ ${chalk.blue("GitHub:")} github.com/shashwatshiv
 ${chalk.blue("Portfolio:")} shashwatshiv.tech
 `;
 
+const header = name + contact;
 const education =
   chalk.bold.yellow("EDUCATION") +
   `
@@ -43,7 +44,7 @@ ${chalk.bold("PayMate – Payments & Wallet App")}
 • Next.js, Prisma ORM, PostgreSQL, NextAuth.js
 • Microservices with Turborepo, real-time payments, secure fintech flows
 
-${chalk.bold("Expresslog – Minimalist Blog")}
+${chalk.bold.yellow("Expresslog – Minimalist Blog")}
 • React + TailwindCSS frontend, Hono.js + Prisma backend on Cloudflare Workers
 • JWT auth, Zod validation, protected routes, 50+ blogs supported
 `;
@@ -65,8 +66,15 @@ const achievements =
 • Built decentralized voting system ensuring tamper-proof results
 `;
 
+const betterHeader = boxen(header, {
+  borderStyle: "round",
+  padding: 2,
+  borderColor: "magenta",
+  float: "left",
+});
+
 const output = `
-${header}
+${betterHeader}
 
 ${contact}
 
